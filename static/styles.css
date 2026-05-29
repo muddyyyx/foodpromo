@@ -1,0 +1,112 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #005a9c;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.dashboard-section {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Latest Dodgers game card */
+.latest-game-card {
+    background-color: #1b1b1b;
+    border: 2px solid #555;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px auto 35px auto;
+    max-width: 750px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.latest-game-card h3 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+.game-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 20px;
+}
+
+.game-card-grid p {
+    margin: 6px 0;
+}
+
+/* Promo list underneath */
+#promo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* These are list-style blocks, not full cards */
+.promo-list-item {
+    border-left: 6px solid #777;
+    border-bottom: 1px solid #444;
+    padding: 14px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+}
+
+.promo-list-item h3 {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+.promo-list-item p {
+    margin: 6px 0;
+    line-height: 1.35;
+}
+
+.promo-status {
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.active-promo {
+    border-left-color: #2ecc71;
+    background-color: #123d1f;
+}
+
+.inactive-promo {
+    border-left-color: #777;
+    opacity: 0.75;
+}
+
+/* Make it easier to read on smaller screens */
+@media (max-width: 700px) {
+    #promo-list {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 12px;
+    }
+}
