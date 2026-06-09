@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="300">
     <link rel="stylesheet" href="static/styles.css">
     <title>LA Food Promo Dashboard</title>
 </head>
@@ -12,17 +13,70 @@
     <section class="dashboard-section">
         <h2>Dodgers Promos</h2>
 
-        <div id="latest-game-card">
-            Loading latest Dodgers game...
+        
+        <div class="latest-game-card">
+            <h3>Latest Dodgers Game</h3>
+
+            <div class="game-card-grid">
+                <p><strong>Date:</strong> Sunday, June 07, 2026</p>
+                <p><strong>Score:</strong> Los Angeles Angels 13 - Los Angeles Dodgers 5</p>
+                <p><strong>Home Game:</strong> Yes</p>
+                <p><strong>Dodgers Won:</strong> No</p>
+                <p><strong>Pitching Strikeouts:</strong> 14</p>
+                <p><strong>Double Plays:</strong> 0</p>
+                <p><strong>Last Updated:</strong> Tuesday, June 09, 2026 at 12:54 AM</p>
+            </div>
         </div>
+        
 
         <h2>Available Promos</h2>
 
         <div id="promo-list">
-            Loading promos...
+            
+        <div class="promo-list-item active-promo">
+            <div class="promo-status">ACTIVE</div>
+
+            <div class="promo-info">
+                <h3>Jack in the Box</h3>
+                <p><strong>Deal:</strong> Free Jumbo Jack</p>
+                <p><strong>Trigger:</strong> Dodgers pitchers record 7 or more strikeouts</p>
+                <p><strong>Code:</strong> GODODGERS26</p>
+                <p><strong>Free Item:</strong> Yes</p>
+                <p><strong>Purchase Required:</strong> Yes</p>
+                <p><strong>Notes:</strong> Free Jumbo Jack with purchase of a large drink. Usually valid the day after the qualifying Dodgers game.</p>
+            </div>
+        </div>
+        
+        <div class="promo-list-item inactive-promo">
+            <div class="promo-status">NOT ACTIVE</div>
+
+            <div class="promo-info">
+                <h3>Panda Express</h3>
+                <p><strong>Deal:</strong> $7 Panda Plate</p>
+                <p><strong>Trigger:</strong> Dodgers win a home game</p>
+                <p><strong>Code:</strong> DODGERSWIN</p>
+                <p><strong>Free Item:</strong> No</p>
+                <p><strong>Purchase Required:</strong> Yes</p>
+                <p><strong>Notes:</strong> Discounted Panda Express plate after a Dodgers home win.</p>
+            </div>
+        </div>
+        
+        <div class="promo-list-item inactive-promo">
+            <div class="promo-status">NOT ACTIVE</div>
+
+            <div class="promo-info">
+                <h3>The Habit Burger Grill</h3>
+                <p><strong>Deal:</strong> Double Char</p>
+                <p><strong>Trigger:</strong> Dodgers turn a double play at a home game</p>
+                <p><strong>Code:</strong> DODGERS26</p>
+                <p><strong>Free Item:</strong> Yes</p>
+                <p><strong>Purchase Required:</strong> Yes</p>
+                <p><strong>Notes:</strong> Double Char promo when Dodgers turn a double play at a home game. Usually requires a minimum purchase.</p>
+            </div>
+        </div>
+        
         </div>
     </section>
 
-    <script src="static/dashboard.js"></script>
 </body>
 </html>
