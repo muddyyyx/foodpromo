@@ -1,6 +1,6 @@
 import json
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DODGERS_TEAM_ID = 119
@@ -415,16 +415,55 @@ def yes_no(value):
     return "Yes" if value else "No"
 
 
-def build_promo_items(promos):
+def get_last_game_played_at(dodgers_game, lafc_event):
+    """Return the newest completed game/match timestamp, if available."""
+    timestamps = []
+
+    if dodgers_game and dodgers_game.get("gameDate"):
+        timestamps.append(dodgers_game["gameDate"])
+
+    if lafc_event and lafc_event.get("date"):
+        timestamps.append(lafc_event["date"])
+
+    return max(timestamps) if timestamps else None
+
+
+def is_game_stale(last_game_played_at, now=None):
+    """Fail closed when no completed game has been seen for seven days."""
+    if not last_game_played_at:
+        return True
+
+    try:
+        played_at = datetime.fromisoformat(
+            last_game_played_at.replace("Z", "+00:00")
+        )
+
+        if played_at.tzinfo is None:
+            played_at = played_at.replace(tzinfo=timezone.utc)
+
+        current_time = now or datetime.now(timezone.utc)
+        if current_time.tzinfo is None:
+            current_time = current_time.replace(tzinfo=timezone.utc)
+
+        return current_time - played_at > timedelta(days=7)
+    except (AttributeError, TypeError, ValueError):
+        # Invalid or missing timestamps should never leave a coupon active.
+        return True
+
+
+def build_promo_items(promos, coupons_deactivated=False):
     html = ""
 
     for promo in promos:
         status = "ACTIVE" if promo["active"] else "NOT ACTIVE"
-        active_class = (
-            "active-promo"
-            if promo["active"]
-            else "inactive-promo"
-        )
+        active_class = "active-promo" if promo["active"] else "inactive-promo"
+
+        # Never display a usable coupon when game data is stale.
+        if coupons_deactivated:
+            status = "COUPONS DEACTIVATED"
+            active_class = "deactivated-promo"
+
+        code = "Deactivated" if coupons_deactivated else promo["code"]
 
         html += f"""
         <div class="promo-list-item {active_class}">
@@ -447,7 +486,7 @@ def build_promo_items(promos):
 
                 <p>
                     <strong>Code:</strong>
-                    <span class="promo-code">{promo["code"]}</span>
+                    <span class="promo-code">{code}</span>
                 </p>
 
                 <p>
@@ -471,7 +510,11 @@ def build_promo_items(promos):
     return html
 
 
-def generate_dashboard_html(checked_promos=None, error_message=None):
+def generate_dashboard_html(
+    checked_promos=None,
+    error_message=None,
+    last_game_played_at=None
+):
     updated_at = datetime.now().strftime(
         "%A, %B %d, %Y at %I:%M %p"
     )
@@ -485,7 +528,21 @@ def generate_dashboard_html(checked_promos=None, error_message=None):
     else:
         message_html = ""
 
-    promo_list_html = build_promo_items(checked_promos or [])
+    last_game_is_stale = is_game_stale(last_game_played_at)
+
+    if last_game_is_stale:
+        stale_message_html = """
+        <div class="dashboard-message coupon-deactivated-message">
+            <p><strong>Coupons are temporarily deactivated.</strong> No game has been played in the last seven days, so promotion codes will remain unavailable until fresh game results are received.</p>
+        </div>
+        """
+    else:
+        stale_message_html = ""
+
+    promo_list_html = build_promo_items(
+        checked_promos or [],
+        coupons_deactivated=last_game_is_stale
+    )
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -521,6 +578,7 @@ def generate_dashboard_html(checked_promos=None, error_message=None):
 
     <main class="dashboard-section">
         {message_html}
+        {stale_message_html}
 
         <div id="promo-list">
             {promo_list_html}
@@ -541,6 +599,8 @@ def main():
     dodgers_stats = None
     lafc_stats = None
     errors = []
+    latest_dodgers_game = None
+    latest_lafc_event = None
 
     # Get the latest Dodgers result.
     try:
@@ -593,7 +653,11 @@ def main():
 
     generate_dashboard_html(
         checked_promos=checked_promos,
-        error_message=error_message
+        error_message=error_message,
+        last_game_played_at=get_last_game_played_at(
+            latest_dodgers_game,
+            latest_lafc_event
+        )
     )
 
     print("Dashboard updated successfully.")

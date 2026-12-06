@@ -39,6 +39,11 @@ h1 {
     margin: 0;
 }
 
+.coupon-deactivated-message {
+    background-color: #4a1717;
+    border-left-color: #ff6b6b;
+}
+
 /* Two promo columns */
 #promo-list {
     display: grid;
@@ -104,6 +109,21 @@ h1 {
 
 .inactive-promo .promo-status {
     color: #bbb;
+}
+
+.deactivated-promo {
+    background-color: #2a2020;
+    border-left-color: #ff6b6b;
+    opacity: 0.8;
+}
+
+.deactivated-promo .promo-status {
+    color: #ff9b9b;
+}
+
+.deactivated-promo .promo-code {
+    color: #ffb3b3;
+    text-transform: uppercase;
 }
 
 @media (max-width: 700px) {
