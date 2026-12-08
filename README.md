@@ -157,6 +157,5 @@ The project uses publicly accessible baseball statistics to evaluate predefined 
 
 This is an independent personal project developed for educational purposes. It is not affiliated with, endorsed by, or sponsored by Major League Baseball, the Los Angeles Dodgers, Jack in the Box, or Panda Express.
 
-**Caleb Cortez**
 
 Developed as a personal project to explore sports analytics, data engineering, automation, and software development.
