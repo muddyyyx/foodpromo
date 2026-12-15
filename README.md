@@ -1,4 +1,4 @@
-# Dodgers Food Promotion Dashboard
+# Dodgers Food Promotion Dashboard (needs updating for the 2027 season)
 
 ## Project Overview
 
