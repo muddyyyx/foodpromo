@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The Dodgers Food Promotion Dashboard is an automated application that retrieves Los Angeles Dodgers game statistics from the MLB Stats API and determines eligibility for promotional food offers based on game performance.
+The Dodgers Food Promotion Dashboard is an automated application that retrieves Los Angeles Dodgers game statistics from the MLB Stats API and determines eligibility for promotional food offers based on game performance. (and other teams in the LA County region)
 
 The project combines sports data collection, data processing, conditional logic, and dashboard development to provide users with a centralized location for tracking Dodgers-related food promotions without manually reviewing game statistics.
 
